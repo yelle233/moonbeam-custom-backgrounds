@@ -1,0 +1,218 @@
+html[data-mbbg-shelf] #root .bookshelf,
+.mbbg-preview[data-surface='shelf'] {
+  --mbbg-base: var(--shelf-canvas, var(--bg-app));
+  --mbbg-image: var(--mbbg-shelf-image);
+  --mbbg-veil: var(--mbbg-shelf-veil);
+  --mbbg-position: var(--mbbg-shelf-position);
+  --mbbg-size: var(--mbbg-shelf-size);
+  --mbbg-repeat: var(--mbbg-shelf-repeat);
+}
+
+html[data-mbbg-reader] #root .reader-stage,
+.mbbg-preview[data-surface='reader'] {
+  --mbbg-base: var(--bg-paper);
+  --mbbg-image: var(--mbbg-reader-image);
+  --mbbg-veil: var(--mbbg-reader-veil);
+  --mbbg-position: var(--mbbg-reader-position);
+  --mbbg-size: var(--mbbg-reader-size);
+  --mbbg-repeat: var(--mbbg-reader-repeat);
+}
+
+html[data-mbbg-reader] #root .pdf-reader-stage,
+.mbbg-preview[data-mbbg-pdf] {
+  --mbbg-base: var(--bg-app);
+}
+
+html[data-mbbg-shelf] #root .bookshelf,
+html[data-mbbg-reader] #root .reader-stage,
+.mbbg-preview[data-mbbg-show-image] {
+  --mbbg-tint: color-mix(in srgb, var(--mbbg-base) var(--mbbg-veil), transparent);
+  background-color: var(--mbbg-base);
+  background-image: linear-gradient(var(--mbbg-tint), var(--mbbg-tint)), var(--mbbg-image);
+  background-size: 100% 100%, var(--mbbg-scaled-size, var(--mbbg-size));
+  background-position: center, var(--mbbg-position);
+  background-repeat: no-repeat, var(--mbbg-repeat);
+  background-attachment: scroll;
+}
+
+html[data-mbbg-reader] #root .flow-capture-stage > .paper-sheet {
+  background-color: transparent;
+}
+
+.mbbg-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 31px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mbbg-button:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.mbbg-button:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
+.mbbg-button:focus-visible,
+.mbbg-panel input:focus-visible,
+.mbbg-panel select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mbbg-primary:not(:disabled),
+.mbbg-choices [aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.shelf-toolbar-actions:has(> .mbbg-shortcut) {
+  grid-template-columns: auto repeat(4, var(--shelf-tool-width));
+}
+
+.mbbg-shortcut {
+  align-self: center;
+  margin-inline: 6px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.mbbg-panel {
+  display: grid;
+  gap: 10px;
+  color: var(--text-primary);
+  font: 13px/1.5 var(--font-ui, system-ui);
+}
+
+.mbbg-preview-area {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mbbg-preview-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 7px;
+  outline: 1px solid var(--border-strong);
+}
+
+.mbbg-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  background-color: var(--mbbg-base);
+}
+
+.mbbg-preview-caption {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mbbg-preview-caption:empty {
+  display: none;
+}
+
+.mbbg-choices,
+.mbbg-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.mbbg-panel input {
+  accent-color: var(--accent);
+}
+
+.mbbg-filename {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.mbbg-fit,
+.mbbg-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px 8px;
+}
+
+.mbbg-fit select {
+  max-width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.mbbg-adjustments {
+  display: grid;
+  gap: 5px;
+}
+
+.mbbg-range input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+}
+
+.mbbg-value,
+.mbbg-state {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mbbg-status:empty {
+  display: none;
+}
+
+.mbbg-dialog {
+  box-sizing: border-box;
+  width: min(540px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 16px;
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 12px 48px rgb(0 0 0 / 24%);
+}
+
+.mbbg-dialog::backdrop {
+  background: rgb(0 0 0 / 25%);
+}
+
+.mbbg-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.mbbg-dialog-heading h2 {
+  margin: 0;
+  font-size: 16px;
+}
