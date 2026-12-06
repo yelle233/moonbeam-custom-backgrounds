@@ -139,7 +139,7 @@ function createPlugin(ctx, initial) {
   let pendingSurface
   let importingSurface
 
-  // The reader remounts its panel as the active document state changes.
+  // Keep the file picker available across settings panel remounts.
   const chooser = element('input')
   chooser.type = 'file'
   chooser.accept = 'image/*,.avif,.apng,.ico,.svg'
@@ -302,9 +302,9 @@ function createPlugin(ctx, initial) {
     }
   }
 
-  function mount(container, host, startingSurface) {
+  function mount(container, host) {
     if (!active) return
-    let surface = startingSurface
+    let surface = 'shelf'
     let feedback = ''
     const events = new AbortController()
     const { signal } = events
@@ -464,68 +464,22 @@ function createPlugin(ctx, initial) {
     return cleanup
   }
 
-  let dialog
-  let closePanel
-  function closeDialog() {
-    closePanel?.()
-    closePanel = undefined
-    if (chooser.parentElement === dialog) document.body.append(chooser)
-    dialog?.remove()
-    dialog = undefined
-  }
-
-  function openDialog() {
-    if (dialog) return
-    dialog = element('dialog', 'mbbg-dialog')
-    dialog.setAttribute('aria-labelledby', 'mbbg-dialog-title')
-    const heading = element('div', 'mbbg-dialog-heading')
-    const title = element('h2', '', '自定义背景图片')
-    title.id = 'mbbg-dialog-title'
-    const close = button('关闭')
-    close.addEventListener('click', () => dialog?.close())
-    heading.append(title, close)
-    dialog.append(heading)
-    closePanel = mount(dialog, ctx.ui, 'shelf')
-    dialog.addEventListener('close', closeDialog, { once: true })
-    document.body.append(dialog)
-    dialog.showModal()
-  }
-
-  const shortcut = button('背景图片', 'mbbg-button mbbg-shortcut')
-  shortcut.addEventListener('click', openDialog)
-  function attachShortcut() {
-    const toolbar = document.querySelector('.bookshelf .shelf-toolbar-actions')
-    if (toolbar && shortcut.parentElement !== toolbar) toolbar.prepend(shortcut)
-  }
-
   ctx.registerPanel({
     id: 'background-settings',
     title: '背景图片',
     placement: 'settings',
-    render: (container, host) => mount(container, host, 'shelf')
-  })
-  ctx.registerPanel({
-    id: 'background-reader',
-    title: '背景图片',
-    placement: 'right-drawer',
-    render: (container, host) => mount(container, host, 'reader')
+    render: mount
   })
 
   refresh()
-  attachShortcut()
   observeSurfaces()
-  const observer = new MutationObserver(() => {
-    if (!shortcut.isConnected) attachShortcut()
-    observeSurfaces()
-  })
+  const observer = new MutationObserver(observeSurfaces)
   observer.observe(app, { childList: true, subtree: true })
 
   return () => {
     active = false
     observer.disconnect()
     surfaceResize.disconnect()
-    shortcut.remove()
-    closeDialog()
     chooser.remove()
     for (const key of Object.keys(surfaces)) {
       for (const property of ['image', 'veil', 'position', 'size', 'repeat']) {

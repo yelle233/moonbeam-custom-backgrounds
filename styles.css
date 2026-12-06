@@ -76,17 +76,6 @@ html[data-mbbg-reader] #root .flow-capture-stage > .paper-sheet {
   color: var(--text-primary);
 }
 
-.shelf-toolbar-actions:has(> .mbbg-shortcut) {
-  grid-template-columns: auto repeat(4, var(--shelf-tool-width));
-}
-
-.mbbg-shortcut {
-  align-self: center;
-  margin-inline: 6px;
-  white-space: nowrap;
-  font-size: 12px;
-}
-
 .mbbg-panel {
   display: grid;
   gap: 10px;
@@ -184,35 +173,4 @@ html[data-mbbg-reader] #root .flow-capture-stage > .paper-sheet {
 
 .mbbg-status:empty {
   display: none;
-}
-
-.mbbg-dialog {
-  box-sizing: border-box;
-  width: min(540px, calc(100% - 32px));
-  max-height: calc(100% - 32px);
-  margin: auto;
-  padding: 16px;
-  overflow: auto;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-  box-shadow: 0 12px 48px rgb(0 0 0 / 24%);
-}
-
-.mbbg-dialog::backdrop {
-  background: rgb(0 0 0 / 25%);
-}
-
-.mbbg-dialog-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.mbbg-dialog-heading h2 {
-  margin: 0;
-  font-size: 16px;
 }

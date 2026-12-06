@@ -4,14 +4,14 @@
 
 ## 使用要求
 
-- MoonBeam 1.0.5 或更高版本
+- MoonBeam 1.0.6 或更高版本
 - Windows、macOS 或 Linux 桌面版
 
 ## 安装
 
 1. 从 [GitHub Releases](https://github.com/yelle233/moonbeam-custom-backgrounds/releases/latest) 下载插件 ZIP。
 2. 在 MoonBeam 打开「设置 → 插件」，选择「本地安装 ZIP 插件」并打开 ZIP。
-3. 启用插件后，前往插件条目的设置图标选择图片和调整参数。也可以从书架工具栏打开背景设置。
+3. 启用插件后，点击插件条目的设置图标，选择书架或阅读页的背景图片并调整参数。
 
 书架和阅读页的背景可以单独设置。位置可沿水平和垂直方向调整，缩放范围为 25%–300%。设置支持预览、保存和恢复未保存的修改。
 
