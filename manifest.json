@@ -1,9 +1,9 @@
 {
   "id": "moonbeam-custom-backgrounds",
   "name": "自定义背景图片",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "从本地选择图片，独立设置书架和阅读页的背景、位置、缩放方式与不透明度。",
-  "author": "MoonBeam Community",
+  "author": "yelle233",
   "minAppVersion": "1.0.5",
   "main": "main.js",
   "styles": "styles.css",
